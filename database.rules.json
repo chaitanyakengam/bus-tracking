@@ -1,0 +1,80 @@
+{
+    "rules": {
+        ".read": false,
+        ".write": false,
+
+        "publicBuses": {
+            ".read": true,
+            ".write": false,
+
+            "$busKey": {
+                ".write": "auth != null && (auth.token.role === 'driver' || root.child('drivers').child(auth.uid).child('email').exists()) && root.child('drivers').child(auth.uid).child('assignedBus').val() === $busKey",
+                ".validate": "newData.hasChildren(['busNumber', 'status', 'isTracking'])"
+            }
+        },
+
+        "drivers": {
+            ".read": "auth != null && (auth.token.role === 'driver' || root.child('drivers').child(auth.uid).child('email').exists())",
+
+            "$uid": {
+                ".read": "auth != null && auth.uid === $uid",
+                ".write": false,
+
+                "email": {
+                    ".write": "auth != null && (auth.token.role === 'driver' || root.child('drivers').child(auth.uid).child('email').exists()) && (!data.exists() || newData.val() === data.val())",
+                    ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 254 && newData.val().contains('@')"
+                },
+
+                "assignedBus": {
+                    ".write": "auth != null && auth.uid === $uid && (auth.token.role === 'driver' || root.child('drivers').child($uid).child('email').exists())",
+                    ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 12"
+                },
+
+                "routeName": {
+                    ".write": "auth != null && auth.uid === $uid && (auth.token.role === 'driver' || root.child('drivers').child($uid).child('email').exists())",
+                    ".validate": "newData.isString() && newData.val().length <= 60"
+                },
+
+                "updatedAt": {
+                    ".write": "auth != null && auth.uid === $uid && (auth.token.role === 'driver' || root.child('drivers').child($uid).child('email').exists())",
+                    ".validate": "newData.isNumber()"
+                }
+            }
+        },
+
+        "busAssignments": {
+            ".read": false,
+            ".write": false
+        },
+
+        "trips": {
+            ".read": false,
+            ".write": false
+        },
+
+        "tripHistory": {
+            ".read": false,
+            ".write": false
+        },
+
+        "mergeRequests": {
+            ".read": false,
+            ".write": false
+        },
+
+        "announcements": {
+            ".read": true,
+            ".write": false
+        },
+
+        "invitations": {
+            ".read": false,
+            ".write": false
+        },
+
+        "invitationAudit": {
+            ".read": false,
+            ".write": false
+        }
+    }
+}

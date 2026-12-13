@@ -1,0 +1,14 @@
+{
+  "name": "college-bus-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "College bus tracking and management system with public live tracking and invitation-only drivers.",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

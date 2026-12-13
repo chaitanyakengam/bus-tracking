@@ -1,0 +1,28 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+.firebaserc
+
+# Secrets — never commit these
+serviceAccountKey.json
+**/service-account*.json
+**/*-firebase-adminsdk-*.json
+*.pem
+*.key
+.env
+.env.*
+
+# Local backups
+backup/
+*.bak

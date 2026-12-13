@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-role="student">
+
+    <div class="container" id="dashboard" hidden>
+
+        <div class="logo">🎓</div>
+
+        <h1>Student Dashboard</h1>
+
+        <p id="welcome"></p>
+
+        <a class="button-link student" href="track-bus.html">
+            📍 Track My Bus
+        </a>
+
+        <button class="student" disabled>
+            Bus Routes (coming soon)
+        </button>
+
+        <button class="student" disabled>
+            Notifications (coming soon)
+        </button>
+
+        <button class="driver" id="logout">
+            Logout
+        </button>
+
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+
+</body>
+</html>

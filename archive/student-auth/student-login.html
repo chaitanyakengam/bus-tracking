@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="logo">🎓</div>
+
+        <h1>Student Login</h1>
+        <p>Track your college bus</p>
+
+        <form id="studentForm">
+
+            <label for="studentEmail">Email</label>
+            <input type="email"
+                   id="studentEmail"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="studentPassword">Password</label>
+            <input type="password"
+                   id="studentPassword"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="submit" class="student">
+                Login
+            </button>
+
+        </form>
+
+        <p id="message" aria-live="polite"></p>
+        <a href="student-register.html">
+    Create Student Account
+</a>
+
+<br><br>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script type="module" src="auth.js"></script>
+
+</body>
+</html>

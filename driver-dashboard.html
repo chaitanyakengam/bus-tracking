@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="College bus driver trip controls.">
+    <meta name="theme-color" content="#2563eb">
+    <title>Driver Dashboard · CampusBus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page" data-role="driver">
+
+    <header class="site-header compact">
+        <a class="brand" href="index.html" aria-label="CampusBus home">
+            <span class="brand-icon" aria-hidden="true">🚌</span>
+            <span class="brand-name">CampusBus</span>
+        </a>
+        <span class="pill live">Driver area</span>
+    </header>
+
+    <main class="container wide dashboard-shell" id="dashboard" hidden>
+
+        <div id="demoBanner" class="alert alert-warn" hidden>
+            <strong>Local demo mode.</strong>
+            Firebase is not configured. This page is using simulated data and
+            is not protected by real driver accounts.
+        </div>
+
+        <div class="dashboard-heading">
+            <div>
+                <span class="eyebrow">Trip controls</span>
+                <h1>Driver Dashboard</h1>
+                <p id="welcome" class="muted"></p>
+            </div>
+            <div class="dashboard-actions">
+                <button type="button" class="btn btn-secondary" id="inviteDriver">
+                    Invite driver
+                </button>
+                <button type="button" class="btn btn-secondary" id="viewDrivers">
+                    Registered drivers
+                </button>
+                <button type="button" class="btn btn-secondary" id="changePassword">
+                    Change password
+                </button>
+                <button type="button" class="btn btn-ghost" id="logout">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Safety first.</strong>
+            Pull over to a safe stop before starting or ending a trip.
+            Students see your live position only while a trip is active.
+        </div>
+
+        <section class="panel" aria-labelledby="tripHeading">
+            <div class="panel-head">
+                <div>
+                    <h2 id="tripHeading">Live trip sharing</h2>
+                    <p id="serviceWindow" class="muted small"></p>
+                </div>
+                <span id="windowPill" class="pill offline">CHECKING…</span>
+            </div>
+
+            <div id="assignmentBox" class="assignment" hidden>
+                <div>
+                    <span class="eyebrow">Registered bus</span>
+                    <p id="assignmentText" class="assignment-bus">—</p>
+                    <p id="assignmentSync" class="muted small"></p>
+                </div>
+                <button type="button"
+                        class="btn btn-outline btn-small"
+                        id="editBus">
+                    Edit
+                </button>
+            </div>
+
+            <div id="busFields">
+                <label for="busNumberInput">Bus number</label>
+                <input type="text"
+                       id="busNumberInput"
+                       placeholder="e.g. 100"
+                       maxlength="12"
+                       autocomplete="off"
+                       inputmode="numeric"
+                       spellcheck="false">
+
+                <label for="routeNameInput">Route name</label>
+                <input type="text"
+                       id="routeNameInput"
+                       placeholder="e.g. Route A"
+                       maxlength="60"
+                       autocomplete="off">
+
+                <p id="busHint" class="field-hint muted small">
+                    Register your bus once. It is saved to your driver account
+                    and filled automatically next time.
+                </p>
+
+                <div class="button-row" id="saveRow" hidden>
+                    <button type="button" class="btn btn-primary" id="saveBus">
+                        Save bus
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-ghost"
+                            id="cancelBusEdit"
+                            hidden>
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button" class="btn btn-success" id="startTrip">
+                    Start trip
+                </button>
+
+                <button type="button" class="btn btn-danger" id="stopTrip" disabled>
+                    End trip
+                </button>
+            </div>
+
+            <button type="button"
+                    class="btn btn-secondary btn-block"
+                    id="useDemoGps"
+                    hidden>
+                Use simulated GPS (local demo)
+            </button>
+
+            <p id="tripMessage"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="statusHeading">
+            <h2 id="statusHeading">
+                Trip status
+                <span id="tripStatus" class="pill offline">OFFLINE</span>
+            </h2>
+
+            <dl class="stats">
+                <div>
+                    <dt>Coordinates</dt>
+                    <dd id="tripCoords">—</dd>
+                </div>
+                <div>
+                    <dt>Speed</dt>
+                    <dd id="tripSpeed">—</dd>
+                </div>
+                <div>
+                    <dt>Accuracy</dt>
+                    <dd id="tripAccuracy">—</dd>
+                </div>
+                <div>
+                    <dt>Updates sent</dt>
+                    <dd id="tripUpdates">0</dd>
+                </div>
+            </dl>
+        </section>
+
+        <p class="muted small">
+            Route stops, status updates, merge requests and trip history are
+            planned in Phases 5–7.
+        </p>
+
+        <a class="btn btn-secondary btn-block" href="track-bus.html">
+            Open public student view →
+        </a>
+
+    </main>
+
+    <dialog id="inviteDialog"
+            class="invite-dialog"
+            aria-labelledby="inviteTitle">
+        <form method="dialog" id="inviteForm" novalidate>
+            <div class="invite-head">
+                <div>
+                    <span class="eyebrow">Driver access</span>
+                    <h2 id="inviteTitle">Invite a driver</h2>
+                </div>
+
+                <button type="button"
+                        class="icon-btn"
+                        id="closeInvite"
+                        aria-label="Close invite dialog">×</button>
+            </div>
+
+            <p class="muted small">
+                This creates a login for the driver with the temporary password
+                <strong>driver</strong> and saves their email to the database.
+                They can sign in immediately and change the password from their
+                dashboard.
+            </p>
+
+            <label for="inviteEmail">Driver email</label>
+            <input type="email"
+                   id="inviteEmail"
+                   placeholder="driver@college.edu"
+                   autocomplete="email"
+                   required>
+
+            <label for="inviteMessage">Personal note (optional)</label>
+            <textarea id="inviteMessage"
+                      rows="3"
+                      maxlength="300"
+                      placeholder="e.g. Morning route, Bus 105"></textarea>
+
+            <div class="button-row">
+                <button type="button" class="btn btn-primary" id="emailInvite">
+                    Email invite
+                </button>
+
+                <button type="button" class="btn btn-whatsapp" id="whatsappInvite">
+                    WhatsApp
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="copyInvite">
+                    Copy invite
+                </button>
+            </div>
+
+            <p id="inviteStatus"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+        </form>
+    </dialog>
+
+    <dialog id="passwordDialog"
+            class="invite-dialog"
+            aria-labelledby="passwordTitle">
+        <form id="passwordForm" novalidate>
+            <div class="invite-head">
+                <div>
+                    <span class="eyebrow">Account security</span>
+                    <h2 id="passwordTitle">Change password</h2>
+                </div>
+
+                <button type="button"
+                        class="icon-btn"
+                        id="closePassword"
+                        aria-label="Close password dialog">×</button>
+            </div>
+
+            <p class="muted small">
+                Replace the temporary <strong>driver</strong> password with a
+                private one. Your email and registered bus stay the same.
+            </p>
+
+            <label for="currentPassword">Current password</label>
+            <input type="password"
+                   id="currentPassword"
+                   autocomplete="current-password"
+                   required>
+
+            <label for="newPassword">New password</label>
+            <input type="password"
+                   id="newPassword"
+                   autocomplete="new-password"
+                   minlength="6"
+                   required>
+
+            <label for="confirmPassword">Confirm new password</label>
+            <input type="password"
+                   id="confirmPassword"
+                   autocomplete="new-password"
+                   minlength="6"
+                   required>
+
+            <p class="field-hint muted small">
+                At least 6 characters. Do not reuse the temporary password.
+            </p>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-primary" id="savePassword">
+                    Update password
+                </button>
+
+                <button type="button" class="btn btn-ghost" id="cancelPassword">
+                    Cancel
+                </button>
+            </div>
+
+            <p id="passwordStatus"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+        </form>
+    </dialog>
+
+    <dialog id="driversDialog"
+            class="invite-dialog drivers-dialog"
+            aria-labelledby="driversTitle">
+        <div class="invite-head">
+            <div>
+                <span class="eyebrow">Driver directory</span>
+                <h2 id="driversTitle">Registered drivers</h2>
+            </div>
+
+            <button type="button"
+                    class="icon-btn"
+                    id="closeDrivers"
+                    aria-label="Close driver directory">×</button>
+        </div>
+
+        <p class="muted small">
+            Emails saved by the invite flow and the bus each driver registered.
+        </p>
+
+        <div class="driver-list-head">
+            <span id="driversCount" class="pill">0 drivers</span>
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="refreshDrivers">
+                Refresh
+            </button>
+        </div>
+
+        <ul id="driversList" class="driver-list"></ul>
+
+        <p id="driversStatus"
+           class="form-message"
+           role="status"
+           aria-live="polite"></p>
+    </dialog>
+
+    <script type="module" src="dashboard.js"></script>
+    <script type="module" src="driver-dashboard.js"></script>
+
+</body>
+</html>

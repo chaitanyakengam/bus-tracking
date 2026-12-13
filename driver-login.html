@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Authorized college bus driver login.">
+    <meta name="theme-color" content="#2563eb">
+    <title>Driver Login · CampusBus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <main class="auth-shell">
+        <a class="back-link" href="index.html">← Back to home</a>
+
+        <div class="container auth-card">
+            <div class="brand-mark" aria-hidden="true">🚍</div>
+
+            <span class="eyebrow">Authorized staff only</span>
+            <h1>Driver Login</h1>
+            <p class="muted">
+                Sign in with the email address that received a driver
+                invitation.
+            </p>
+
+            <p class="muted small">
+                Live location sharing runs only during service hours:
+                7:00–9:30 AM and 4:30–6:30 PM IST.
+            </p>
+
+            <form id="driverForm" novalidate>
+                <label for="driverEmail">Email</label>
+                <input type="email"
+                       id="driverEmail"
+                       name="email"
+                       placeholder="driver@example.com"
+                       autocomplete="username"
+                       inputmode="email"
+                       required>
+
+                <label for="driverPassword">Password</label>
+                <input type="password"
+                       id="driverPassword"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+
+                <p class="field-hint muted small">
+                    Invited drivers start with the temporary password
+                    <strong>driver</strong>. Change it from your dashboard after
+                    your first sign-in.
+                </p>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    Sign in securely
+                </button>
+            </form>
+
+            <p id="message"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <div class="security-note">
+                <strong>No public registration.</strong>
+                New drivers can only join through a single-use invitation
+                from an authorized driver.
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="auth.js"></script>
+
+</body>
+</html>

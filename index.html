@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Track your college bus live on the map. No student account needed.">
+    <meta name="theme-color" content="#2563eb">
+    <title>CampusBus · College Bus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+    <div class="home-glow home-glow-a" aria-hidden="true"></div>
+    <div class="home-glow home-glow-b" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="CampusBus home">
+            <span class="brand-icon" aria-hidden="true">🚌</span>
+            <span class="brand-name">CampusBus</span>
+        </a>
+
+        <span class="header-note">
+            <span class="live-dot" aria-hidden="true"></span>
+            Live college transport
+        </span>
+    </header>
+
+    <main class="home-main">
+
+        <section class="hero" aria-labelledby="heroTitle">
+            <span class="eyebrow">
+                <span class="live-dot" aria-hidden="true"></span>
+                Real-time bus tracking
+            </span>
+
+            <h1 id="heroTitle">
+                Your college bus,
+                <span class="accent">live on the map.</span>
+            </h1>
+
+            <p class="hero-lead">
+                See where your bus is, check its route and stops, and get
+                notified when a bus merges with another one. No student
+                account, no app install.
+            </p>
+
+            <div class="home-actions">
+                <a class="btn btn-primary btn-xl" href="track-bus.html">
+                    <svg viewBox="0 0 24 24" width="22" height="22"
+                         aria-hidden="true" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z"/>
+                        <circle cx="12" cy="10" r="2.6"/>
+                    </svg>
+                    Track My Bus
+                </a>
+
+                <a class="btn btn-outline btn-xl" href="driver-login.html">
+                    <svg viewBox="0 0 24 24" width="22" height="22"
+                         aria-hidden="true" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 18V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11"/>
+                        <path d="M4 13h16M7 18v2M17 18v2"/>
+                        <circle cx="7.5" cy="15.5" r=".7" fill="currentColor"/>
+                        <circle cx="16.5" cy="15.5" r=".7" fill="currentColor"/>
+                    </svg>
+                    Driver Login
+                </a>
+            </div>
+
+            <p class="no-login">
+                <svg viewBox="0 0 24 24" width="16" height="16"
+                     aria-hidden="true" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="10" width="16" height="10" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+                Students do not need an account. Driver access is invitation-only.
+            </p>
+
+            <ul class="feature-row" aria-label="Key features">
+                <li><span aria-hidden="true">📍</span> Live GPS map</li>
+                <li><span aria-hidden="true">🕒</span> Arrival estimates</li>
+                <li><span aria-hidden="true">🔀</span> Merge announcements</li>
+                <li><span aria-hidden="true">⭐</span> Local favorites</li>
+            </ul>
+        </section>
+
+        <aside class="preview-card" aria-label="Preview of the live tracker">
+            <div class="preview-header">
+                <div>
+                    <span class="preview-kicker">Now tracking</span>
+                    <strong>Bus 100</strong>
+                </div>
+                <span class="pill live">ACTIVE</span>
+            </div>
+
+            <div class="preview-map" aria-hidden="true">
+                <svg viewBox="0 0 420 230" role="presentation">
+                    <defs>
+                        <pattern id="mapGrid" width="34" height="34"
+                                 patternUnits="userSpaceOnUse">
+                            <path d="M34 0H0V34" fill="none"
+                                  stroke="#dbe7f7" stroke-width="1"/>
+                        </pattern>
+                        <linearGradient id="routeLine" x1="0" y1="0"
+                                        x2="1" y2="1">
+                            <stop offset="0%" stop-color="#2563eb"/>
+                            <stop offset="100%" stop-color="#16a34a"/>
+                        </linearGradient>
+                    </defs>
+
+                    <rect width="420" height="230" fill="url(#mapGrid)"/>
+
+                    <path d="M32 182 C 92 150, 104 96, 172 104
+                             S 260 154, 322 102 S 364 62, 390 48"
+                          fill="none" stroke="#c7d9f2"
+                          stroke-width="14" stroke-linecap="round"/>
+                    <path d="M32 182 C 92 150, 104 96, 172 104
+                             S 260 154, 322 102 S 364 62, 390 48"
+                          fill="none" stroke="url(#routeLine)"
+                          stroke-width="6" stroke-linecap="round"
+                          stroke-dasharray="10 9"/>
+
+                    <g fill="#ffffff" stroke="#2563eb" stroke-width="3">
+                        <circle cx="32" cy="182" r="7"/>
+                        <circle cx="172" cy="104" r="7"/>
+                        <circle cx="322" cy="102" r="7"/>
+                        <circle cx="390" cy="48" r="7"/>
+                    </g>
+
+                    <g transform="translate(238 128)">
+                        <circle r="25" fill="#2563eb" opacity=".16"/>
+                        <circle r="18" fill="#2563eb"
+                                stroke="#ffffff" stroke-width="4"/>
+                        <text y="6" text-anchor="middle"
+                              font-size="17">🚌</text>
+                    </g>
+                </svg>
+
+                <div class="preview-float">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    Updating live
+                </div>
+            </div>
+
+            <dl class="preview-stats">
+                <div>
+                    <dt>Next stop</dt>
+                    <dd>Guindy</dd>
+                </div>
+                <div>
+                    <dt>Est. arrival</dt>
+                    <dd>4 min</dd>
+                </div>
+                <div>
+                    <dt>Speed</dt>
+                    <dd>34 km/h</dd>
+                </div>
+            </dl>
+
+            <div class="preview-note">
+                <span class="preview-note-icon" aria-hidden="true">🔀</span>
+                <p>
+                    If two buses merge, students tracking the old bus are
+                    switched to the replacement bus automatically.
+                </p>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            <strong>Privacy:</strong> live bus positions are public only while
+            a trip is active. Driver identities and trip history stay private.
+        </p>
+        <p class="footer-meta">College Bus Tracking &amp; Management System</p>
+    </footer>
+
+</body>
+</html>

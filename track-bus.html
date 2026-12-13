@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Track college buses live. Search by bus number, view routes and stops, and see merge announcements.">
+    <meta name="theme-color" content="#2563eb">
+    <title>Track My Bus · CampusBus</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+          crossorigin="anonymous">
+</head>
+
+<body class="track-page">
+
+    <header class="site-header compact">
+        <a class="brand" href="index.html" aria-label="CampusBus home">
+            <span class="brand-icon" aria-hidden="true">🚌</span>
+            <span class="brand-name">CampusBus</span>
+        </a>
+
+        <div class="header-actions">
+            <span id="connectionPill" class="pill live" title="Network status">
+                ONLINE
+            </span>
+            <a class="text-link" href="index.html">Back to home</a>
+        </div>
+    </header>
+
+    <main class="track-main">
+
+        <section class="track-hero" aria-labelledby="trackTitle">
+            <div class="track-hero-copy">
+                <span class="eyebrow">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    Public live map
+                </span>
+                <h1 id="trackTitle">Track your bus</h1>
+                <p>
+                    Search by bus number or choose from the list. No login is
+                    needed and your favorites stay on this device.
+                </p>
+            </div>
+
+            <div class="search-wrap" role="search">
+                <label class="sr-only" for="busSearch">Search bus number</label>
+                <svg class="search-icon" viewBox="0 0 24 24" width="20"
+                     height="20" aria-hidden="true" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.4-3.4"/>
+                </svg>
+
+                <input type="search"
+                       id="busSearch"
+                       placeholder="Search bus number, e.g. 100"
+                       autocomplete="off"
+                       inputmode="search"
+                       spellcheck="false">
+
+                <button type="button"
+                        class="search-clear"
+                        id="clearSearch"
+                        aria-label="Clear search"
+                        hidden>×</button>
+            </div>
+        </section>
+
+        <div id="alertStack" class="alert-stack" aria-live="polite"></div>
+
+        <section class="track-layout" aria-label="Bus tracking dashboard">
+
+            <aside class="card bus-panel" aria-labelledby="busesHeading">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="busesHeading">Available buses</h2>
+                        <p id="busCountLabel" class="muted small">
+                            Loading buses…
+                        </p>
+                    </div>
+                    <span class="count-pill" id="busCount">0</span>
+                </div>
+
+                <div class="filter-row">
+                    <label class="check-row">
+                        <input type="checkbox" id="favoritesOnly">
+                        <span>Favorites only</span>
+                    </label>
+                </div>
+
+                <div id="busList" class="bus-list" role="list"></div>
+
+                <div id="listEmpty" class="empty-state" hidden>
+                    <span class="empty-icon" aria-hidden="true">🚌</span>
+                    <p>No buses match your search.</p>
+                </div>
+            </aside>
+
+            <div class="track-detail">
+
+                <section class="card live-card" aria-labelledby="selectedTitle">
+                    <div class="live-head">
+                        <div>
+                            <span class="eyebrow">Selected bus</span>
+                            <h2 id="selectedTitle">Choose a bus</h2>
+                            <p id="selectedRoute" class="muted">
+                                All buses with a live position are previewed
+                                on the map. Select one to follow it.
+                            </p>
+                        </div>
+
+                        <div class="live-actions">
+                            <span id="statusPill" class="pill offline">—</span>
+
+                            <button type="button"
+                                    id="favoriteButton"
+                                    class="icon-btn"
+                                    aria-label="Save bus to favorites"
+                                    aria-pressed="false"
+                                    disabled>☆</button>
+                        </div>
+                    </div>
+
+                    <div id="mergeBanner"
+                         class="alert alert-merged"
+                         role="status"
+                         hidden></div>
+
+                    <div class="map-shell">
+                        <div id="map"
+                             class="map"
+                             aria-label="Live bus map"></div>
+
+                        <label class="follow-toggle" for="follow">
+                            <input type="checkbox" id="follow" checked>
+                            Follow bus
+                        </label>
+
+                        <div id="mapEmpty" class="map-empty">
+                            <span class="map-empty-icon" aria-hidden="true">🗺️</span>
+                            <p>No buses are sharing a location right now.</p>
+                        </div>
+                    </div>
+
+                    <dl class="stats stats-4">
+                        <div>
+                            <dt>Last GPS update</dt>
+                            <dd id="updated">—</dd>
+                        </div>
+                        <div>
+                            <dt>Speed</dt>
+                            <dd id="speed">—</dd>
+                        </div>
+                        <div>
+                            <dt>Accuracy</dt>
+                            <dd id="accuracy">—</dd>
+                        </div>
+                        <div>
+                            <dt>Est. next stop</dt>
+                            <dd id="eta">—</dd>
+                        </div>
+                    </dl>
+
+                    <p id="dataAgeNote" class="data-age-note" hidden></p>
+                </section>
+
+                <section class="card" aria-labelledby="routeHeading">
+                    <div class="panel-head">
+                        <div>
+                            <h2 id="routeHeading">Route &amp; stops</h2>
+                            <p id="routeMeta" class="muted small">—</p>
+                        </div>
+                        <span id="sourcePill" class="source-pill">—</span>
+                    </div>
+
+                    <ol id="stopList" class="stop-list">
+                        <li class="empty-state">No route selected yet.</li>
+                    </ol>
+
+                    <p class="muted small">
+                        Arrival estimates use current speed and straight-line
+                        distance. They are approximate, not guaranteed.
+                    </p>
+                </section>
+
+                <section class="card" aria-labelledby="announcementHeading">
+                    <div class="panel-head">
+                        <div>
+                            <h2 id="announcementHeading">Service announcements</h2>
+                            <p class="muted small">Bus merges and service changes</p>
+                        </div>
+                    </div>
+
+                    <div id="announcementList" class="announcement-list">
+                        <p class="empty-state">No announcements right now.</p>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <div class="track-footer">
+            <p class="privacy-note">
+                <strong>Privacy:</strong> bus positions are public only while
+                a trip is active. Driver identities, invitations and trip
+                history are never published here.
+            </p>
+
+            <a href="index.html" class="text-link">← Back to home</a>
+        </div>
+
+        <noscript>
+            <div class="alert alert-error">
+                This tracking page needs JavaScript to update in real time.
+            </div>
+        </noscript>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+            crossorigin="anonymous"></script>
+    <script type="module" src="track-bus.js"></script>
+
+</body>
+</html>

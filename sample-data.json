@@ -1,0 +1,26 @@
+
+{
+    "publicBuses": {
+        "100": {
+            "busNumber": "100",
+            "routeName": "Route A",
+            "status": "inactive",
+            "isTracking": false,
+            "isDemo": true
+        },
+        "105": {
+            "busNumber": "105",
+            "routeName": "Route B",
+            "status": "inactive",
+            "isTracking": false,
+            "isDemo": true
+        },
+        "110": {
+            "busNumber": "110",
+            "routeName": "Route C",
+            "status": "inactive",
+            "isTracking": false,
+            "isDemo": true
+        }
+    }
+}
